@@ -1,6 +1,6 @@
 # Usage Guide
 
-Comprehensive guide to using Binlang for ASCII-Binary conversion.
+Comprehensive guide to using Binlang v1.5 for ASCII-Binary conversion.
 
 ## Table of Contents
 
@@ -9,6 +9,7 @@ Comprehensive guide to using Binlang for ASCII-Binary conversion.
 - [Advanced Features](#advanced-features)
 - [Examples](#examples)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
+- [Dark / Light Theme](#dark--light-theme)
 - [Troubleshooting](#troubleshooting)
 - [FAQ](#faq)
 
@@ -23,27 +24,28 @@ python main.py        # Windows
 python3 main.py       # macOS/Linux
 ```
 
-The application window will open with two text areas: ASCII (left) and Binary (right).
+The application window opens with a dark-blue header, two text panes (ASCII on top, Binary below), a button toolbar, and a status bar.
 
 ### Window Layout
 
 ```
-┌─ Binlang v1.0.0 ──────────────────────┐
-│                                       │
-│  ASCII              Binary            │
-│  ┌─────────────┐  ┌─────────────┐   │
-│  │             │  │             │   │
-│  │   (input)   │  │  (output)   │   │
-│  │             │  │             │   │
-│  └─────────────┘  └─────────────┘   │
-│                                       │
-│  [Convert to Binary ▼]  [Clear]     │
-│  [^ Convert to Text]                 │
-│                                       │
-│  Status: Ready                        │
-├─────────────────────────────────────┤
-│ [Menu: Help → About]                 │
-└─────────────────────────────────────┘
+┌─ Binlang 1.5.0 — ASCII ↔ Binary Converter ──────────────── [🌙 Dark] ─┐
+│  (dark-blue header)                                                      │
+├──────────────────────────────────────────────────────────────────────────┤
+│  ASCII Text                                                              │
+│  ┌─────────────────────────────────────────────────────────────────┐   │
+│  │  (monospaced text area, scrollable)                         [↕] │   │
+│  └─────────────────────────────────────────────────────────────────┘   │
+│                                                                          │
+│     [▼ To Binary  Ctrl+↵]   [▲ To Text  ⇧+Ctrl+↵]   [Clear  Ctrl+L]  │
+│                                                                          │
+│  Binary                                                                  │
+│  ┌─────────────────────────────────────────────────────────────────┐   │
+│  │  (monospaced text area, scrollable)                         [↕] │   │
+│  └─────────────────────────────────────────────────────────────────┘   │
+│                                                                          │
+│  ● Ready.                                                               │
+└──────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -280,16 +282,37 @@ Output: "Hello" (matches original!)
 
 | Shortcut | Action |
 |----------|--------|
-| **Ctrl+Z** | Undo last change |
-| **Ctrl+Y** | Redo last change |
-| **Ctrl+A** | Select all text in focused panel |
+| **Ctrl+Enter** | Convert ASCII → Binary (from either pane) |
+| **Ctrl+Shift+Enter** | Convert Binary → ASCII (from either pane) |
+| **Ctrl+L** | Clear both panes |
+| **Ctrl+D** | Toggle dark / light theme |
+| **Ctrl+Z** | Undo last change in focused pane |
+| **Ctrl+Y** | Redo last change in focused pane |
+| **Ctrl+A** | Select all text in focused pane |
 | **Ctrl+C** | Copy selected text |
 | **Ctrl+X** | Cut selected text |
 | **Ctrl+V** | Paste text |
-| **Tab** | Switch between ASCII ↔ Binary panels |
-| **Enter** | New line in text (doesn't convert) |
 | **Delete** | Delete selected text |
 | **Backspace** | Delete character before cursor |
+
+> **Tip:** `Ctrl+Enter` is the fastest way to convert — type your text and press `Ctrl+Enter` without reaching for the mouse.
+
+---
+
+## Dark / Light Theme
+
+Binlang v1.5 ships with a built-in dark and light theme.
+
+**Toggle methods (all three work):**
+- Click the **`🌙 Dark` / `☀ Light`** button in the top-right corner of the header
+- Use the menu: **`View > Toggle Dark / Light Mode`**
+- Press **`Ctrl+D`** from anywhere in the app
+
+**Light theme** — white text areas, dark-blue header, blue and green action buttons.
+
+**Dark theme** — deep-navy text areas, near-black header, pastel blue and green buttons.
+
+All colors — text, buttons, labels, pane headers, and status bar — update instantly when you switch.
 
 ---
 

@@ -1,49 +1,47 @@
 # Deployment Guide
 
-Production deployment, configuration, and advanced setup for Binlang.
+Production deployment, configuration, and advanced setup for Binlang v1.5.
 
 ## Table of Contents
 
 - [Deployment Overview](#deployment-overview)
 - [Pre-Deployment Checklist](#pre-deployment-checklist)
 - [Distribution Methods](#distribution-methods)
-- [Standalone Executables](#standalone-executables)
+- [Standalone Executables (PyInstaller)](#standalone-executables-pyinstaller)
+- [Minimal .spec File](#minimal-spec-file)
 - [CI/CD Pipeline](#cicd-pipeline)
-- [Environment Configuration](#environment-configuration)
 - [Security Hardening](#security-hardening)
-- [Monitoring & Updates](#monitoring--updates)
+- [Release Checklist — v1.5 (and future releases)](#release-checklist--v15-and-future-releases)
 - [Troubleshooting](#troubleshooting)
 
 ---
 
 ## Deployment Overview
 
-Binlang can be deployed in multiple ways depending on your target audience:
+Binlang can be deployed in multiple ways depending on the target audience:
 
 | Method | Best For | Complexity |
 |--------|----------|-----------|
 | **Source Distribution** | Developers who know Python | Low |
 | **Standalone Executable** | End users (no Python needed) | Medium |
 | **Package Manager** | Linux users | Medium |
-| **Docker** | Container environments | Medium |
 | **GitHub Release** | Public distribution | Medium |
 
 ---
 
 ## Pre-Deployment Checklist
 
-Before deploying, ensure:
+Before deploying, verify:
 
 - [ ] All tests pass: `python -m pytest -v`
-- [ ] Code reviewed for security issues
-- [ ] Version number updated in `main.py`
-- [ ] README.md is up-to-date
-- [ ] License file included
-- [ ] .gitignore properly configured
-- [ ] No secrets in codebase (.env not committed)
-- [ ] Application runs on target platforms
-- [ ] Documentation complete
-- [ ] CHANGELOG updated
+- [ ] `APP_VERSION` in `main.py` matches the release tag
+- [ ] `CHANGELOG.md` is updated with all changes
+- [ ] `README.md` version badge / references are updated
+- [ ] License file included and copyright year correct
+- [ ] `.gitignore` is configured (no `dist/`, `build/`, `*.spec` accidental commits unless intentional)
+- [ ] No secrets in codebase
+- [ ] Application launches and runs correctly on the target platform(s)
+- [ ] Documentation complete (INSTALLATION, USAGE, DEPLOYMENT, CONTRIBUTING)
 
 ---
 
@@ -51,250 +49,259 @@ Before deploying, ensure:
 
 ### Method 1: Source Distribution (GitHub)
 
-Simplest method for developers.
+Simplest method — users run directly with Python 3.7+.
 
-**Steps:**
-
-1. **Initialize Git Repository**
 ```bash
-git init
-git add .
-git commit -m "Initial commit: Binlang v1.0.0"
+# Tag the release
+git tag v1.5.0
+git push origin v1.5.0
 ```
 
-2. **Create GitHub Repository**
-   - Go to [github.com/new](https://github.com/new)
-   - Name: `binlang`
-   - Description: "ASCII ↔ Binary Converter"
-   - Make Public
-   - Click "Create"
-
-3. **Push to GitHub**
-```bash
-git remote add origin https://github.com/yourusername/binlang.git
-git branch -M main
-git push -u origin main
-```
-
-4. **Create Release** (optional)
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-**Distribution**: Users clone and run:
+Users install and run:
 ```bash
 git clone https://github.com/yourusername/binlang.git
 cd binlang
-python main.py
+python main.py          # Windows
+python3 main.py         # macOS / Linux
 ```
 
 ---
 
-### Method 2: Package Distribution (PyPI)
+### Method 2: Standalone Executable (PyInstaller)
 
-Distribute via Python Package Index (pip install).
+Produces a single-file binary.  Users need no Python installation.
+See the [Standalone Executables](#standalone-executables-pyinstaller) section below for full details.
 
-**Step 1: Create setup.py**
+---
+
+### Method 3: PyPI Source Package
 
 ```python
-from setuptools import setup, find_packages
+# setup.py (minimal)
+from setuptools import setup
 
 setup(
     name="binlang",
-    version="1.0.0",
-    author="Chris",
-    author_email="chris@example.com",
-    description="ASCII ↔ Binary Converter",
+    version="1.5.0",
+    author="Luxcordia",
+    description="ASCII <-> Binary Converter",
     long_description=open("README.md").read(),
     long_description_content_type="text/markdown",
     url="https://github.com/yourusername/binlang",
-    packages=find_packages(),
+    py_modules=["main"],
     python_requires=">=3.7",
-    entry_points={
-        "console_scripts": [
-            "binlang=main:main",
-        ],
-    },
+    entry_points={"gui_scripts": ["binlang=main:main"]},
     classifiers=[
         "Development Status :: 5 - Production/Stable",
-        "Intended Audience :: Developers",
         "License :: OSI Approved :: MIT License",
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.7",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
-        "Programming Language :: Python :: 3.10",
-        "Programming Language :: Python :: 3.11",
     ],
 )
 ```
 
-**Step 2: Build Package**
-
+Build and upload:
 ```bash
 pip install build twine
 python -m build
-```
-
-**Step 3: Upload to PyPI**
-
-```bash
 python -m twine upload dist/*
 ```
 
-**Distribution**: Users install with:
-```bash
-pip install binlang
-binlang
-```
-
 ---
 
-### Method 3: Standalone Executable
-
-Create `.exe` (Windows), `.app` (macOS), or binary (Linux) without Python dependency.
-
-**Tools Available:**
-- `PyInstaller` - Most popular
-- `cx_Freeze` - Cross-platform
-- `py2exe` - Windows only
-- `py2app` - macOS only
-
-**Using PyInstaller:**
-
-```bash
-# Install PyInstaller
-pip install pyinstaller
-
-# Create standalone executable
-pyinstaller --onefile --windowed --icon=binlang.ico main.py
-```
-
-**Output**: `dist/main.exe` (Windows) or `dist/main` (Linux/macOS)
-
-**Distribution**: Just give users the `.exe` file - no Python installation needed!
-
----
-
-### Method 4: Docker Container
-
-Package for deployment in container environments.
-
-**Create Dockerfile:**
+### Method 4: Docker (headless / CI use)
 
 ```dockerfile
 FROM python:3.11-slim
-
 WORKDIR /app
-
-# Copy application files
-COPY main.py /app/
-COPY tests/ /app/tests/
-COPY README.md LICENSE /app/
-
-# Run as non-root user
+COPY main.py tests/ ./
 RUN useradd -m binlang
 USER binlang
-
-# Default command
-CMD ["python", "main.py"]
+CMD ["python", "-m", "pytest", "tests/", "-v"]
 ```
 
-**Build and Run:**
+> Note: Running the Tkinter GUI inside Docker requires a display server (e.g. Xvfb on Linux).  Docker is best suited for running the test suite in CI rather than end-user distribution.
+
+---
+
+## Standalone Executables (PyInstaller)
+
+### Prerequisites
 
 ```bash
-# Build image
-docker build -t binlang:1.0.0 .
+pip install pyinstaller
+```
 
-# Run container
-docker run -it binlang:1.0.0
+Verify the installation:
+```bash
+pyinstaller --version
 ```
 
 ---
 
-### Method 5: Linux Package (apt/yum)
+### Windows (Windows 10 / 11)
 
-Create `.deb` (Debian/Ubuntu) or `.rpm` (Fedora/RHEL) package.
+Run from the project root in a Command Prompt or PowerShell:
 
-**Using fpm (easiest method):**
+```bat
+pyinstaller --noconfirm --onefile --windowed --name Binlang-1.5-win main.py
+```
+
+| Flag | Purpose |
+|------|---------|
+| `--noconfirm` | Overwrite the `dist/` output directory without prompting |
+| `--onefile` | Bundle everything into a single `.exe` |
+| `--windowed` | Suppress the console window (GUI app — no terminal needed) |
+| `--name Binlang-1.5-win` | Set the output filename |
+
+**Output:** `dist\Binlang-1.5-win.exe`
+
+Distribute the single `.exe` file.  Users double-click to launch — no Python or any other tool required.
+
+**Optional: add an application icon**
+
+```bat
+pyinstaller --noconfirm --onefile --windowed --name Binlang-1.5-win --icon=assets\binlang.ico main.py
+```
+
+The icon file must be `.ico` format (Windows).  If you do not have an icon, simply omit the `--icon` flag.
+
+---
+
+### Linux (Ubuntu, Fedora, Arch, etc.)
 
 ```bash
-pip install fpm-cookery
+pyinstaller --noconfirm --onefile --windowed --name Binlang-1.5-linux main.py
+```
 
-# Create .deb
-fpm -s python -t deb main.py
+**Output:** `dist/Binlang-1.5-linux`
 
-# Create .rpm
-fpm -s python -t rpm main.py
+Make executable and run:
+```bash
+chmod +x dist/Binlang-1.5-linux
+./dist/Binlang-1.5-linux
+```
+
+> **Tkinter on Linux:** If PyInstaller cannot find Tkinter, install the system package first:
+> ```bash
+> # Debian / Ubuntu
+> sudo apt-get install python3-tk
+>
+> # Fedora / RHEL
+> sudo dnf install python3-tkinter
+>
+> # Arch
+> sudo pacman -S tk
+> ```
+> Then rebuild with: `pyinstaller --noconfirm --onefile --windowed --hidden-import=tkinter --name Binlang-1.5-linux main.py`
+
+---
+
+### macOS
+
+```bash
+pyinstaller --noconfirm --onefile --windowed --name Binlang-1.5-mac main.py
+```
+
+**Output:** `dist/Binlang-1.5-mac`
+
+For a proper `.app` bundle (optional):
+```bash
+pyinstaller --noconfirm --windowed --name Binlang-1.5 main.py
+# Output: dist/Binlang-1.5.app
 ```
 
 ---
 
-## Standalone Executables
+### Locating the Output
 
-### Creating Windows .exe
+After a successful build:
 
-**Step-by-Step:**
-
-```bash
-# 1. Install PyInstaller
-pip install pyinstaller
-
-# 2. Create icon file (optional - use .ico format)
-# Download or create binlang.ico
-
-# 3. Build executable
-pyinstaller --onefile --windowed --icon=binlang.ico --name="Binlang" main.py
-
-# 4. Find executable
-# Location: dist/Binlang.exe
+```
+project-root/
+├── dist/
+│   └── Binlang-1.5-win.exe     ← Windows distributable
+│   └── Binlang-1.5-linux       ← Linux distributable
+├── build/                       ← Temporary build artifacts (safe to delete)
+└── Binlang-1.5-win.spec         ← Auto-generated spec file
 ```
 
-**Distribution**: Simply distributing `Binlang.exe` - user double-clicks to run!
+The `build/` directory and `.spec` file can be deleted after the release.
+Add them to `.gitignore` if not committing:
 
-### Creating macOS .app
-
-```bash
-# 1. Install py2app
-pip install py2app
-
-# 2. Setup configuration
-python setup.py py2app -A
-
-# 3. Find .app bundle
-# Location: dist/Binlang.app
+```
+# .gitignore additions
+dist/
+build/
+*.spec
 ```
 
-### Creating Linux Binary
+---
 
-```bash
-# 1. Install PyInstaller
-pip install pyinstaller
+## Minimal .spec File
 
-# 2. Build binary
-pyinstaller --onefile --name binlang main.py
+For reproducible builds or CI, commit a `.spec` file.  Below is a minimal, self-contained example for **Windows**:
 
-# 3. Find binary
-# Location: dist/binlang
+```python
+# binlang.spec
+# Usage: pyinstaller --noconfirm binlang.spec
+
+block_cipher = None
+
+a = Analysis(
+    ['main.py'],
+    pathex=['.'],
+    binaries=[],
+    datas=[],
+    hiddenimports=['tkinter', 'tkinter.messagebox', 'tkinter.font'],
+    hookspath=[],
+    runtime_hooks=[],
+    excludes=[],
+    win_no_prefer_redirects=False,
+    win_private_assemblies=False,
+    cipher=block_cipher,
+    noarchive=False,
+)
+
+pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.zipfiles,
+    a.datas,
+    [],
+    name='Binlang-1.5-win',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=False,         # Set to True if UPX is installed to compress the binary
+    console=False,     # windowed mode — no terminal
+    disable_windowed_traceback=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+)
 ```
+
+For **Linux**, change `name='Binlang-1.5-linux'` and remove `codesign_identity` / `entitlements_file` lines (they are macOS-specific but harmless).
 
 ---
 
 ## CI/CD Pipeline
 
-### GitHub Actions Workflow
+### GitHub Actions — test and build on every push
 
-Create `.github/workflows/tests.yml`:
+Create `.github/workflows/ci.yml`:
 
 ```yaml
-name: Tests
+name: CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   test:
@@ -302,300 +309,241 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ['3.7', '3.8', '3.9', '3.10', '3.11']
+        python-version: ['3.7', '3.8', '3.9', '3.10', '3.11', '3.12']
 
     steps:
-    - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v4
-      with:
-        python-version: ${{ matrix.python-version }}
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
 
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install pytest
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
 
-    - name: Run tests
-      run: |
-        python -m pytest tests/ -v --tb=short
+      - name: Run tests
+        run: python -m pytest tests/ -v --tb=short
 
-    - name: Check code quality
-      run: |
-        pip install flake8
-        flake8 main.py --max-line-length=100 --count --statistics
+  build-windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --name Binlang-1.5-win main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Binlang-1.5-win
+          path: dist/Binlang-1.5-win.exe
 
-  build:
+  build-linux:
     needs: test
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.11'
-
-    - name: Build distribution
-      run: |
-        pip install build
-        python -m build
-
-    - name: Upload artifacts
-      uses: actions/upload-artifact@v3
-      with:
-        name: distributions
-        path: dist/
-```
-
-**Features:**
-- Runs tests on multiple Python versions (3.7-3.11)
-- Tests on all major OS (Windows, macOS, Linux)
-- Code quality checks
-- Automatic artifact building
-
----
-
-## Environment Configuration
-
-### Configuration File (Optional)
-
-Create `config.ini`:
-
-```ini
-[APP]
-version = 1.0.0
-title = Binlang - ASCII Binary Converter
-author = Chris
-
-[GUI]
-window_width = 640
-window_height = 560
-min_width = 480
-min_height = 420
-theme = default
-
-[BEHAVIOR]
-auto_save = false
-confirm_clear = true
-show_tips = true
-```
-
-### Environment Variables
-
-Create `.env.example` (for reference):
-
-```bash
-# Application settings
-BINLANG_TITLE="Binlang v1.0.0"
-BINLANG_THEME="light"
-BINLANG_LOG_LEVEL="INFO"
-
-# Development
-DEBUG=false
-TEST_MODE=false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get install -y python3-tk
+          pip install pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --name Binlang-1.5-linux main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Binlang-1.5-linux
+          path: dist/Binlang-1.5-linux
 ```
 
 ---
 
 ## Security Hardening
 
-### Code Security
-
-1. **No Hardcoded Secrets**
-   - Never commit API keys, passwords
-   - Use .env files (excluded from git)
-
-2. **Input Validation**
-   - Already implemented (validates ASCII/binary)
-   - Prevents injection attacks
-
-3. **Dependency Scanning**
-   ```bash
-   pip install safety
-   safety check
-   ```
-
-4. **Code Analysis**
-   ```bash
-   pip install bandit
-   bandit -r . -ll  # Check for security issues
-   ```
-
 ### Distribution Security
 
-1. **Code Signing** (Optional for .exe)
+1. **Generate SHA-256 checksums** for every release binary:
+
    ```bash
-   # Sign Windows .exe
-   signtool sign /f certificate.pfx dist/Binlang.exe
+   # Windows (PowerShell)
+   Get-FileHash dist\Binlang-1.5-win.exe -Algorithm SHA256 | Select-Object Hash
+
+   # Linux / macOS
+   sha256sum dist/Binlang-1.5-linux > dist/SHA256SUMS.txt
+   sha256sum dist/Binlang-1.5-mac  >> dist/SHA256SUMS.txt
    ```
 
-2. **Hash Verification**
-   ```bash
-   # Create checksums
-   sha256sum dist/Binlang.exe > SHA256.txt
+2. **Publish checksums** alongside the binaries in the GitHub Release notes.
+
+3. **Code signing** (optional — requires a code-signing certificate):
+
+   ```bat
+   # Windows
+   signtool sign /f certificate.pfx /p password dist\Binlang-1.5-win.exe
    ```
 
-3. **HTTPS Distribution**
-   - Always upload releases to HTTPS GitHub
-   - Don't use HTTP for downloads
+### Privacy Guarantees (unchanged from v1.0)
 
-### User Privacy
-
-- ✓ No telemetry
-- ✓ No analytics tracking
-- ✓ No data transmission
-- ✓ Offline-only operation
-- ✓ No cache/database files
+- No telemetry
+- No network access
+- No files written to disk
+- All data processed in-memory only
 
 ---
 
-## Monitoring & Updates
+## Release Checklist — v1.5 (and future releases)
 
-### Version Management
+Use this checklist before every GitHub push and release tag.  Copy it into the GitHub Release description when publishing.
 
-Update version in `main.py`:
+### Part 1 — Functional Tests
 
-```python
-VERSION = "1.0.0"  # Increment for releases
-```
+#### ASCII → Binary
+- [ ] Single character (`A` → `01000001`)
+- [ ] Short word (`Hi` → `01001000 01101001`)
+- [ ] Multi-line text (newlines encoded as `00001010`)
+- [ ] All printable ASCII (32–126) round-trips correctly
+- [ ] Control characters (0–31, 127) round-trip correctly
+- [ ] Space character encodes to `00100000`
+- [ ] Empty input shows "No ASCII text to convert." error (not a crash)
+- [ ] Non-ASCII character (e.g. `café`) → descriptive error with position number
+- [ ] Emoji input → descriptive error
 
-### Release Checklist
+#### Binary → ASCII
+- [ ] Single token (`01000001` → `A`)
+- [ ] Multiple tokens separated by spaces, tabs, newlines
+- [ ] Extra whitespace between tokens handled silently
+- [ ] Leading / trailing whitespace ignored
+- [ ] Empty input → "Input is empty" error
+- [ ] Whitespace-only input → "Input is empty" error
+- [ ] Token with 7 bits → error references "Token N"
+- [ ] Token with 9 bits → error references "Token N"
+- [ ] Token with invalid character (`0100A001`) → error references "Token N"
+- [ ] Token decoding to value > 127 (`11111111`) → "code point 255" error
 
-Before each release:
+#### Undo / Redo / Clear
+- [ ] Ctrl+Z undoes typed text in ASCII pane
+- [ ] Ctrl+Z undoes typed text in Binary pane
+- [ ] Ctrl+Y redo works after undo
+- [ ] Clear button empties both panes and sets status to "Cleared."
 
-1. **Bump Version**
-   ```bash
-   # Update VERSION variable
-   # Update README.md version reference
-   ```
+### Part 2 — UI / UX Tests
 
-2. **Run Full Test Suite**
-   ```bash
-   python -m pytest tests/ -v --cov
-   ```
+#### Keyboard Shortcuts
+- [ ] `Ctrl+Enter` (with focus in ASCII pane) → converts ASCII → Binary
+- [ ] `Ctrl+Enter` (with focus in Binary pane) → converts ASCII → Binary
+- [ ] `Ctrl+Shift+Enter` → converts Binary → ASCII
+- [ ] `Ctrl+L` → clears both panes
+- [ ] `Ctrl+D` → toggles dark / light theme
+- [ ] Shortcuts do **not** insert stray characters into text areas
 
-3. **Update CHANGELOG**
-   ```
-   ## [1.1.0] - 2025-02-24
-   ### Added
-   - New feature X
-   ### Fixed
-   - Bug Y
-   ```
+#### Theme Toggle
+- [ ] Light theme: white text areas, dark-blue header, blue/green/gray buttons
+- [ ] Dark theme: dark text areas, near-black header, pastel blue/green/gray buttons
+- [ ] Toggle via button in header works
+- [ ] Toggle via `View > Toggle Dark / Light Mode` menu works
+- [ ] Toggle via `Ctrl+D` works
+- [ ] Status bar recolors correctly on toggle
+- [ ] All labels / pane headers recolor correctly
 
-4. **Create GitHub Release**
-   ```bash
-   git tag v1.1.0
-   git push origin v1.1.0
+#### Layout & Responsiveness
+- [ ] Window at minimum size (520×480): both panes visible, buttons not clipped
+- [ ] Window maximized: both panes grow proportionally
+- [ ] Window resized by dragging: layout adjusts fluidly, no clipping
+- [ ] Scrollbars appear when text overflows either pane
 
-   # On GitHub: Releases → Create Release
-   # Upload: Binaries, source code, checksums
-   ```
+#### Status Bar
+- [ ] Shows `● Ready.` (idle, gray) on launch
+- [ ] Shows `✔ Converted N characters to binary.` (green) on success
+- [ ] Shows `✔ Decoded N bytes to ASCII text.` (green) on success
+- [ ] Shows `✘ <error description>` (red) on conversion error
+- [ ] Shows `● Cleared.` (gray) after clear
 
-### Update Mechanism
+#### Visual Feedback
+- [ ] Successful conversion briefly flashes the activated button
+- [ ] About dialog opens from `Help > About…` and shows version, shortcuts, and privacy note
 
-Users can keep current and check:
+#### Copy / Paste
+- [ ] Ctrl+C / Ctrl+V work inside each text pane
+- [ ] Ctrl+A selects all text in the focused pane
+- [ ] Pasting non-ASCII content into ASCII pane is accepted (conversion will reject it with a clear error)
 
-```bash
-# Check for updates
-git pull origin main
+### Part 3 — Packaging Tests
 
-# Or reinstall via pip
-pip install --upgrade binlang
-```
+#### PyInstaller Build
+- [ ] `pip install pyinstaller` succeeds
+- [ ] Build command completes without errors:
+  - Windows: `pyinstaller --noconfirm --onefile --windowed --name Binlang-1.5-win main.py`
+  - Linux: `pyinstaller --noconfirm --onefile --windowed --name Binlang-1.5-linux main.py`
+- [ ] Output binary appears in `dist/`
+
+#### Executable Runtime
+- [ ] Executable launches within a few seconds (no console flicker on Windows)
+- [ ] All GUI functionality works identically to the Python source version
+- [ ] Theme toggle works in the packaged binary
+- [ ] Keyboard shortcuts work in the packaged binary
+- [ ] About dialog shows the correct version (`1.5.0`)
+- [ ] No network connections attempted at any point (verify with a firewall or network monitor)
+- [ ] Closing the window exits cleanly (no lingering processes)
+
+#### Privacy / Offline Verification
+- [ ] Run executable with network disabled — behaves identically
+- [ ] No files are created in the user's home directory, temp dirs, or app data after use
+- [ ] Process monitor shows no outbound connections during or after operation
+
+### Part 4 — Regression Against v1.0 Behaviour
+- [ ] All 26+ unit tests in `tests/test_converter.py` still pass: `python -m pytest -v`
+- [ ] No change in encoding output for any previously tested input
+- [ ] Error messages for invalid input remain descriptive and positional
 
 ---
 
 ## Troubleshooting
 
-### Issue: Executable won't start
+### Executable won't start (Windows)
 
-**Cause**: Missing Tkinter library
+**Symptom:** Nothing happens on double-click, or a brief flash appears.
 
-**Solution**:
+**Fix:** Rebuild including Tkinter explicitly:
+```bat
+pyinstaller --noconfirm --onefile --windowed --hidden-import=tkinter --hidden-import=tkinter.messagebox --name Binlang-1.5-win main.py
+```
+
+### Executable won't start (Linux)
+
+**Symptom:** `libTk not found` or similar.
+
+**Fix:**
 ```bash
-# Rebuild including Tkinter
-pyinstaller --onefile --hidden-import=tkinter main.py
+sudo apt-get install python3-tk   # Debian / Ubuntu
+pyinstaller --noconfirm --onefile --windowed --hidden-import=tkinter --name Binlang-1.5-linux main.py
 ```
 
-### Issue: Large executable
+### Executable size is large (expected)
 
-**Typical size**: ~50-100 MB with PyInstaller
+PyInstaller bundles the Python runtime.  Typical sizes:
 
-**To reduce:**
+| Platform | Approximate size |
+|----------|-----------------|
+| Windows  | 15–40 MB |
+| Linux    | 15–35 MB |
+| macOS    | 20–45 MB |
+
+To reduce size with UPX compression (optional):
 ```bash
-# Use UPX compression
-pyinstaller --upx-dir=/path/to/upx main.py
+# Install UPX: https://upx.github.io/
+pyinstaller --noconfirm --onefile --windowed --upx-dir=/path/to/upx --name Binlang-1.5-win main.py
 ```
 
-### Issue: Tests fail in CI/CD
+### Tests fail in CI/CD
 
-**Solution**:
-1. Check Python version matches
-2. Install test dependencies
-3. Run locally first
-
-### Issue: GitHub Actions timeout
-
-**Solution**:
-```yaml
-jobs:
-  test:
-    timeout-minutes: 10  # Increase timeout
-```
-
----
-
-## Production Deployment Checklist
-
-- [ ] All tests passing on all Python versions
-- [ ] Code reviewed and approved
-- [ ] Security audit completed
-- [ ] Documentation updated
-- [ ] Version bumped
-- [ ] CHANGELOG updated
-- [ ] Binaries built and tested
-- [ ] Checksums generated
-- [ ] GitHub release created
-- [ ] Release announcement (optional)
-- [ ] Monitor for issues/feedback
-
----
-
-## Advanced: Continuous Deployment
-
-Auto-deploy on GitHub release:
-
-```yaml
-name: Deploy on Release
-
-on:
-  release:
-    types: [published]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v3
-
-    - name: Build artifacts
-      run: |
-        pip install build
-        python -m build
-
-    - name: Upload to GitHub Release
-      uses: actions/upload-release-asset@v1
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        upload_url: ${{ github.event.release.upload_url }}
-        asset_path: ./dist/binlang-1.0.0.tar.gz
-        asset_name: binlang-1.0.0.tar.gz
-        asset_content_type: application/octet-stream
-```
+1. Confirm Python version matches the matrix
+2. Ensure `pytest` is installed: `pip install pytest`
+3. Run locally first: `python -m pytest tests/ -v`
+4. Check that `tests/__init__.py` exists (empty file is fine)
 
 ---
 
