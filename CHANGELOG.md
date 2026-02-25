@@ -150,7 +150,7 @@ See [INSTALLATION.md](INSTALLATION.md) for detailed setup instructions.
 
 Quick start:
 ```bash
-git clone https://github.com/Luxcordia/binlang.git
+git clone https://github.com/Nyxa-01/binlang.git
 cd binlang
 python main.py
 ```
@@ -171,8 +171,8 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file.
 
 ## Links
 
-- **Repository**: https://github.com/Luxcordia/binlang
-- **Issue Tracker**: https://github.com/Luxcordia/binlang/issues
-- **Discussions**: https://github.com/Luxcordia/binlang/discussions
+- **Repository**: https://github.com/Nyxa-01/binlang
+- **Issue Tracker**: https://github.com/Nyxa-01/binlang/issues
+- **Discussions**: https://github.com/Nyxa-01/binlang/discussions
 
 ---

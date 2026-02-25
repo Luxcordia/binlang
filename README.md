@@ -4,7 +4,7 @@
 
 [![Python Version](https://img.shields.io/badge/python-3.7%2B-blue)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Tests](https://github.com/Luxcordia/binlang/actions/workflows/tests.yml/badge.svg)](https://github.com/Luxcordia/binlang/actions)
+[![Tests](https://github.com/Nyxa-01/binlang/actions/workflows/tests.yml/badge.svg)](https://github.com/Nyxa-01/binlang/actions)
 [![Code Quality](https://img.shields.io/badge/code%20quality-production-brightgreen)](.)
 
 A lightweight, offline desktop application for seamless bidirectional conversion between ASCII text and binary representation. Built with pure Python and Tkinter with zero external dependencies.
@@ -75,7 +75,7 @@ A lightweight, offline desktop application for seamless bidirectional conversion
 
 ```bash
 # Clone the repository
-git clone https://github.com/Luxcordia/binlang.git
+git clone https://github.com/Nyxa-01/binlang.git
 cd binlang
 
 # Run the application
@@ -185,7 +185,7 @@ For production deployment, CI/CD setup, and environment configuration, see [DEPL
 
 ```bash
 # Clone repository
-git clone https://github.com/Luxcordia/binlang.git
+git clone https://github.com/Nyxa-01/binlang.git
 
 # Run tests to verify integrity
 python -m pytest -v
@@ -294,8 +294,8 @@ With the only requirement being to include the license notice in copies or deriv
 
 ## Support & Feedback
 
-- **Report Issues**: [GitHub Issues](https://github.com/Luxcordia/binlang/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/Luxcordia/binlang/discussions)
+- **Report Issues**: [GitHub Issues](https://github.com/Nyxa-01/binlang/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/Nyxa-01/binlang/discussions)
 - **Email**: chris@example.com
 
 ---

@@ -67,7 +67,7 @@ Start with "Easy" contributions to get familiar with the process!
 
 ### Step 1: Fork the Repository
 
-1. Go to [github.com/Luxcordia/binlang](https://github.com/Luxcordia/binlang)
+1. Go to [github.com/Nyxa-01/binlang](https://github.com/Nyxa-01/binlang)
 2. Click "Fork" button (top-right)
 3. Clone your fork:
 
@@ -390,7 +390,7 @@ Target: 90%+ coverage
    git push origin feature/add-hex-support
    ```
 
-2. Go to [github.com/Luxcordia/binlang](https://github.com/Luxcordia/binlang)
+2. Go to [github.com/Nyxa-01/binlang](https://github.com/Nyxa-01/binlang)
 
 3. Click "Compare & Pull Request"
 
@@ -439,7 +439,7 @@ Reviewer: "Looks good! Merging now"
 
 ### Before You Report
 
-- Check [existing issues](https://github.com/Luxcordia/binlang/issues)
+- Check [existing issues](https://github.com/Nyxa-01/binlang/issues)
 - Verify on latest version
 - Try to reproduce the bug
 
@@ -551,8 +551,8 @@ Output: "11111111"
 
 ## Questions?
 
-- **GitHub Discussions**: Ask in [Discussions](https://github.com/Luxcordia/binlang/discussions)
-- **Issues**: Create an [Issue](https://github.com/Luxcordia/binlang/issues) to ask questions
+- **GitHub Discussions**: Ask in [Discussions](https://github.com/Nyxa-01/binlang/discussions)
+- **Issues**: Create an [Issue](https://github.com/Nyxa-01/binlang/issues) to ask questions
 - **Email**: chris@example.com
 
 ---
