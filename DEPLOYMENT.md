@@ -59,7 +59,7 @@ git push origin v1.5.0
 
 Users install and run:
 ```bash
-git clone https://github.com/yourusername/binlang.git
+git clone https://github.com/Luxcordia/binlang.git
 cd binlang
 python main.py          # Windows
 python3 main.py         # macOS / Linux
@@ -87,7 +87,7 @@ setup(
     description="ASCII <-> Binary Converter",
     long_description=open("README.md").read(),
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/binlang",
+    url="https://github.com/Luxcordia/binlang",
     py_modules=["main"],
     python_requires=">=3.7",
     entry_points={"gui_scripts": ["binlang=main:main"]},

@@ -137,6 +137,7 @@ Thumbs.db
 # Local development
 .claude/
 local_config.py
+tmpclaude-*
 
 # OS-specific
 .DS_Store

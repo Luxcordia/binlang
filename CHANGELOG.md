@@ -7,23 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+_No unreleased changes._
+
+---
+
+## [1.5.0] - 2026-02-25
+
 ### Added
-- Initial core functionality
+- **Dark/Light Theme Toggle**: Press `Ctrl+D` or click the theme button to switch between dark and light modes
+- **Keyboard Shortcuts**: 
+  - `Ctrl+Enter` — Convert ASCII to Binary
+  - `Ctrl+Shift+Enter` — Convert Binary to ASCII
+  - `Ctrl+L` — Clear both panes
+  - `Ctrl+D` — Toggle theme
+- **Improved UI Layout**: Redesigned header with version display and theme toggle
+- **Enhanced Status Bar**: Clearer success/error feedback with icons
 
 ### Changed
-- Nothing yet
-
-### Deprecated
-- Nothing yet
-
-### Removed
-- Nothing yet
+- UI now defaults to dark theme for reduced eye strain
+- Improved window layout with better spacing and visual hierarchy
+- Updated minimum window size for better usability
 
 ### Fixed
-- Nothing yet
-
-### Security
-- Nothing yet
+- Minor text wrapping issues in binary output pane
+- Status bar message persistence between operations
 
 ---
 
@@ -125,13 +132,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Known Issues
 - No known issues in v1.0.0
 
-### Future Roadmap (Not in 1.0.0)
+### Future Roadmap
 - [ ] Hexadecimal conversion support
 - [ ] Multiple encoding formats (UTF-8, ASCII variants)
 - [ ] File export functionality
 - [ ] Batch processing mode
 - [ ] Command-line interface (CLI)
-- [ ] Dark theme support
+- [x] Dark theme support ✓ (Added in v1.5.0)
 - [ ] Internationalization (i18n)
 - [ ] Preferences/settings window
 
@@ -143,7 +150,7 @@ See [INSTALLATION.md](INSTALLATION.md) for detailed setup instructions.
 
 Quick start:
 ```bash
-git clone https://github.com/yourusername/binlang.git
+git clone https://github.com/Luxcordia/binlang.git
 cd binlang
 python main.py
 ```
@@ -164,8 +171,8 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file.
 
 ## Links
 
-- **Repository**: https://github.com/yourusername/binlang
-- **Issue Tracker**: https://github.com/yourusername/binlang/issues
-- **Discussions**: https://github.com/yourusername/binlang/discussions
+- **Repository**: https://github.com/Luxcordia/binlang
+- **Issue Tracker**: https://github.com/Luxcordia/binlang/issues
+- **Discussions**: https://github.com/Luxcordia/binlang/discussions
 
 ---
