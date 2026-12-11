@@ -58,7 +58,7 @@ If Python isn't installed, visit [python.org](https://www.python.org/downloads/)
 ### 2. Clone the Repository
 
 ```bash
-git clone https://github.com/Nyxa-01/binlang.git
+git clone https://github.com/Luxcordia/binlang.git
 cd binlang
 ```
 
@@ -113,7 +113,7 @@ If not found, restart your computer or add Python to PATH manually:
 Open Command Prompt and run:
 
 ```cmd
-git clone https://github.com/Nyxa-01/binlang.git
+git clone https://github.com/Luxcordia/binlang.git
 cd binlang
 ```
 
@@ -169,7 +169,7 @@ You should see: `Python 3.X.X`
 #### Step 3: Clone Repository
 
 ```bash
-git clone https://github.com/Nyxa-01/binlang.git
+git clone https://github.com/Luxcordia/binlang.git
 cd binlang
 ```
 
@@ -227,7 +227,7 @@ python3 --version
 **Step 3: Clone and Run**
 
 ```bash
-git clone https://github.com/Nyxa-01/binlang.git
+git clone https://github.com/Luxcordia/binlang.git
 cd binlang
 python3 main.py
 ```
@@ -251,7 +251,7 @@ python3 --version
 **Step 3: Clone and Run**
 
 ```bash
-git clone https://github.com/Nyxa-01/binlang.git
+git clone https://github.com/Luxcordia/binlang.git
 cd binlang
 python3 main.py
 ```
@@ -275,7 +275,7 @@ python --version
 **Step 3: Clone and Run**
 
 ```bash
-git clone https://github.com/Nyxa-01/binlang.git
+git clone https://github.com/Luxcordia/binlang.git
 cd binlang
 python main.py
 ```
