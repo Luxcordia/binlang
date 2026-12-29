@@ -76,28 +76,9 @@ See the [Standalone Executables](#standalone-executables-pyinstaller) section be
 
 ### Method 3: PyPI Source Package
 
-```python
-# setup.py (minimal)
-from setuptools import setup
-
-setup(
-    name="binlang",
-    version="1.5.0",
-    author="Luxcordia",
-    description="ASCII <-> Binary Converter",
-    long_description=open("README.md").read(),
-    long_description_content_type="text/markdown",
-    url="https://github.com/Luxcordia/binlang",
-    py_modules=["main"],
-    python_requires=">=3.7",
-    entry_points={"gui_scripts": ["binlang=main:main"]},
-    classifiers=[
-        "Development Status :: 5 - Production/Stable",
-        "License :: OSI Approved :: MIT License",
-        "Programming Language :: Python :: 3",
-    ],
-)
-```
+The package is described by `pyproject.toml`.  Its version is read from `APP_VERSION`
+in `main.py`, so there is only one place to change it.  Building needs Python 3.10+
+(for the pinned setuptools); the resulting wheel installs on Python 3.7+.
 
 Build and upload:
 ```bash
